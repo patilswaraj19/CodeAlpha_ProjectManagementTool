@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Board — FlowBoard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="topbar-mount"></div>
+
+  <div class="board-header">
+    <div>
+      <div class="board-title-group">
+        <a href="/index.html" class="btn btn-outline btn-sm">&larr; Projects</a>
+        <span class="project-dot" id="board-color-dot"></span>
+        <h1 class="page-title" id="board-title" style="font-size: 1.4rem;">Loading board…</h1>
+      </div>
+      <p class="page-subtitle" id="board-description" style="margin-block-start: 0.25rem;"></p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+      <div class="avatar-stack" id="board-members-stack" title="Project members"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="invite-member-btn">+ Invite</button>
+      <button type="button" class="btn btn-primary btn-sm" id="new-task-btn">+ New Task</button>
+      <button type="button" class="btn btn-danger btn-sm" id="delete-board-btn" hidden>Delete Board</button>
+    </div>
+  </div>
+
+  <div class="board-toolbar">
+    <div class="filter-group" id="task-filters" role="group" aria-label="Filter tasks">
+      <button type="button" class="pill is-active" data-filter="all">All Tasks</button>
+      <button type="button" class="pill" data-filter="mine">Assigned to Me</button>
+      <button type="button" class="pill" data-filter="high">High Priority</button>
+    </div>
+    <div id="online-presence" style="font-size: 0.82rem; color: var(--ink-muted);"></div>
+  </div>
+
+  <main class="kanban-wrapper">
+    <div class="kanban-board" id="kanban-board"></div>
+  </main>
+
+  <!-- Create Task Modal -->
+  <dialog id="create-task-dialog" class="modal" closedby="any" aria-labelledby="create-task-heading">
+    <div class="modal-header">
+      <h2 id="create-task-heading">New Task</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="create-task-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="create-task-alert" class="form-alert" role="alert" hidden></div>
+      <form id="create-task-form" class="form-grid">
+        <div class="field">
+          <label for="new-task-title">Task title</label>
+          <input type="text" id="new-task-title" name="title" minlength="2" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="new-task-desc">Description</label>
+          <textarea id="new-task-desc" name="description" maxlength="1000"></textarea>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="new-task-status">Column</label>
+            <select id="new-task-status" name="status">
+              <option value="backlog">Backlog</option>
+              <option value="todo" selected>To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-task-priority">Priority</label>
+            <select id="new-task-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="new-task-assignee">Assign to</label>
+            <select id="new-task-assignee" name="assigneeId"></select>
+          </div>
+          <div class="field">
+            <label for="new-task-due">Due date</label>
+            <input type="date" id="new-task-due" name="dueDate">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Task</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Task Detail & Comments Modal -->
+  <dialog id="task-detail-dialog" class="modal" closedby="any" aria-labelledby="detail-modal-title">
+    <div class="modal-header">
+      <h2 id="detail-modal-title">Task Details</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="task-detail-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="task-detail-body"></div>
+  </dialog>
+
+  <!-- Invite Member Modal -->
+  <dialog id="invite-dialog" class="modal" closedby="any" aria-labelledby="invite-heading">
+    <div class="modal-header">
+      <h2 id="invite-heading">Project Members</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="invite-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="invite-alert" class="form-alert" role="alert" hidden></div>
+      <form id="invite-form" class="form-grid" style="margin-block-end: 1.25rem;">
+        <div class="field">
+          <label for="invite-identifier">Add teammate by username or email</label>
+          <input type="text" id="invite-identifier" list="user-suggestions" required placeholder="e.g., rohan or priya@flowboard.app">
+          <datalist id="user-suggestions"></datalist>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Add to Project</button>
+      </form>
+      <div id="members-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Delete Board Confirmation Modal -->
+  <dialog id="delete-board-dialog" class="modal" closedby="any" aria-labelledby="delete-board-heading">
+    <div class="modal-header">
+      <h2 id="delete-board-heading">Delete this project board?</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="delete-board-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin: 0 0 1.25rem; color: var(--ink-secondary); font-size: 0.92rem;">
+        This will permanently delete <strong id="delete-board-name"></strong> along with all tasks, comments, and board notifications.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+        <button type="button" class="btn btn-outline" data-close-modal="delete-board-dialog" autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-board">Delete Board</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — FlowBoard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <div style="text-align: center; margin-block-end: 1.5rem;">
+      <div class="brand" style="justify-content: center;">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FlowBoard</span>
+      </div>
+      <p style="margin: 0.45rem 0 0; color: var(--ink-muted); font-size: 0.9rem;">
+        Collaborative Kanban boards, task assignment, comments &amp; real-time updates.
+      </p>
+    </div>
+
+    <div class="auth-card">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-login" aria-selected="true">Sign In</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-register" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="form-alert" role="alert" hidden></div>
+
+      <section id="panel-login" role="tabpanel">
+        <form id="login-form" class="form-grid">
+          <div class="field">
+            <label for="login-identifier">Email or username</label>
+            <input type="text" id="login-identifier" name="identifier" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="login-submit">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Demo accounts</strong> (password: <code>Demo@1234</code>)<br>
+          <code>demo@flowboard.app</code> (@swaraj) &middot; <code>meera@flowboard.app</code> &middot; <code>rohan@flowboard.app</code>
+          <br>
+          <button type="button" class="btn btn-outline btn-sm" id="fill-demo-btn" style="margin-block-start: 0.55rem;">Fill Demo Login</button>
+        </div>
+      </section>
+
+      <section id="panel-register" role="tabpanel" hidden>
+        <form id="register-form" class="form-grid">
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" name="name" autocomplete="name" minlength="2" maxlength="60" required>
+          </div>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" name="username" autocomplete="username" pattern="[a-zA-Z0-9_]{3,24}" required placeholder="letters, numbers, _">
+          </div>
+          <div class="field">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="register-submit">Create Account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

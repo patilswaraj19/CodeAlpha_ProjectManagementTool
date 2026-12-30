@@ -1,0 +1,27 @@
+{
+  "name": "flowboard-project-manager",
+  "version": "1.0.0",
+  "description": "CodeAlpha Full Stack Development Internship - Task 3: Collaborative Project Management Tool with WebSockets, Kanban boards, task assignment, comments, and notifications.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "project-management",
+    "kanban",
+    "websockets",
+    "express",
+    "sqlite",
+    "codealpha"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.4"
+  }
+}

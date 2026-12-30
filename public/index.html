@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowBoard — Projects Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="topbar-mount"></div>
+
+  <main class="container page-main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Your Projects</h1>
+        <p class="page-subtitle">Collaborate across shared boards with live WebSocket updates.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="new-project-btn">+ New Project</button>
+    </div>
+
+    <div class="stats-row" id="dashboard-stats"></div>
+    <div class="projects-grid" id="projects-grid">
+      <div class="empty-state"><p>Loading projects…</p></div>
+    </div>
+  </main>
+
+  <dialog id="new-project-dialog" class="modal" closedby="any" aria-labelledby="new-project-title">
+    <div class="modal-header">
+      <h2 id="new-project-title">Create group project</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="close-project-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="project-alert" class="form-alert" role="alert" hidden></div>
+      <form id="new-project-form" class="form-grid">
+        <div class="field">
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" name="name" minlength="2" maxlength="80" required placeholder="e.g., Website Redesign">
+        </div>
+        <div class="field">
+          <label for="project-desc">Description</label>
+          <textarea id="project-desc" name="description" maxlength="300" placeholder="Goals, scope, or key milestones"></textarea>
+        </div>
+        <div class="field">
+          <label>Board accent color</label>
+          <div class="color-swatches" id="project-swatches"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Project Board</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="delete-project-dialog" class="modal" closedby="any" aria-labelledby="delete-project-title">
+    <div class="modal-header">
+      <h2 id="delete-project-title">Delete project?</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="close-delete-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin: 0 0 1.25rem; color: var(--ink-secondary); font-size: 0.92rem;">
+        Are you sure you want to permanently delete <strong id="delete-project-name"></strong>? All tasks, comments, and board notifications will be removed.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+        <button type="button" class="btn btn-outline" id="cancel-delete-project" autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-project">Delete Project</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
